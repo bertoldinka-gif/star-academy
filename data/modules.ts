@@ -551,48 +551,426 @@ const module01: ModuleData = {
       answerId: 'a',
     },
   ],
-  exam: {
-    passCount: 4,
+    exam: {
+    passCount: 2,
     hearts: 3,
-    questions: [
+    questions: [],
+  },
+  const module01_2: ModuleData = {
+  id: 'module01-2',
+  level: 'Pre-A1',
+  chapter: 2,
+  title: 'Night Clearing',
+  mentor: 'robot-pip',
+  discovery: [
+    { id: 'm01-2-disc-1', word: 'Lamp', audioText: 'This is a lamp.', scene: 'lamp' },
+    { id: 'm01-2-disc-2', word: 'Blue Box', audioText: 'This is a blue box.', scene: 'blue-box' },
+    { id: 'm01-2-disc-3', word: 'Rock', audioText: 'This is a rock.', scene: 'rock' },
+  ],
+  builder: [
+    {
+      id: 'm01-2-build-1',
+      kind: 'build',
+      prompt: 'Listen. Build the sentence.',
+      audioText: 'This is a lamp.',
+      scene: 'lamp',
+      blocks: [
+        { text: 'This', role: 'subject' },
+        { text: 'is', role: 'action' },
+        { text: 'a lamp', role: 'object' },
+      ],
+    },
+    {
+      id: 'm01-2-build-2',
+      kind: 'build',
+      prompt: 'Listen. Build the sentence.',
+      audioText: 'The box is blue.',
+      scene: 'blue-box',
+      blocks: [
+        { text: 'The box', role: 'subject' },
+        { text: 'is', role: 'action' },
+        { text: 'blue', role: 'object' },
+      ],
+    },
+  ],
+  sprint: [
+    {
+      id: 'm01-2-sprint-1',
+      kind: 'quick_match',
+      prompt: 'Tap the sentence you hear.',
+      audioText: 'This is a lamp.',
+      scene: 'lamp',
+      options: [
+        { id: 'a', text: 'This is a lamp.' },
+        { id: 'b', text: 'This is a star.' },
+        { id: 'c', text: 'I am a robot.' },
+      ],
+      answerId: 'a',
+    },
+    {
+      id: 'm01-2-sprint-2',
+      kind: 'quick_match',
+      prompt: 'Tap the sentence you hear.',
+      audioText: 'The box is blue.',
+      scene: 'blue-box',
+      options: [
+        { id: 'a', text: 'The battery is low.' },
+        { id: 'b', text: 'The box is blue.' },
+        { id: 'c', text: 'I can help.' },
+      ],
+      answerId: 'b',
+    },
+  ],
+  walkie: {
+    title: 'Operation: Dark Path',
+    items: [
+      { id: 'lamp', label: 'Lamp', scene: 'lamp' },
+      { id: 'rock', label: 'Rock', scene: 'rock' },
+      { id: 'blue-box', label: 'Blue Box', scene: 'blue-box' },
+    ],
+    steps: [
       {
-        id: 'm01-exam-1',
-        kind: 'quick_match',
-        prompt: 'Listen. Tap the sentence you hear.',
-        audioText: 'This is a star.',
-        scene: 'star',
-        options: [
-          { id: 'a', text: 'The battery is low.' },
-          { id: 'b', text: 'This is a rock.' },
-          { id: 'c', text: 'This is a star.' },
-        ],
-        answerId: 'c',
+        id: 'm01-2-walkie-1',
+        audioText: 'Commander! It is dark here. I cannot see the path. Tap the lamp!',
+        targetItemId: 'lamp',
       },
       {
-        id: 'm01-exam-2',
-        kind: 'fix_bug',
-        prompt: "Fix Pip's bug!",
-        audioText: 'The battery is low.',
-        blocks: [
-          { id: 'b1', text: 'The battery', role: 'subject' },
-          { id: 'b2', text: 'are', role: 'action', broken: true },
-          { id: 'b3', text: 'low', role: 'object' },
-        ],
-        brokenId: 'b2',
-        fixOptions: [
-          { id: 'f1', text: 'is', correct: true },
-          { id: 'f2', text: 'am' },
-          { id: 'f3', text: 'be' },
-        ],
+        id: 'm01-2-walkie-2',
+        audioText: 'Now I see a blue box near the trees! Tap the blue box!',
+        targetItemId: 'blue-box',
+      },
+    ],
+  },
+  duel: [
+    {
+      id: 'm01-2-duel-1',
+      kind: 'fix_bug',
+      prompt: "Fix Pip's bug!",
+      audioText: 'This is a lamp.',
+      blocks: [
+        { id: 'b1', text: 'This', role: 'subject' },
+        { id: 'b2', text: 'am', role: 'action', broken: true },
+        { id: 'b3', text: 'a lamp', role: 'object' },
+      ],
+      brokenId: 'b2',
+      fixOptions: [
+        { id: 'f1', text: 'is', correct: true },
+        { id: 'f2', text: 'are' },
+        { id: 'f3', text: 'can' },
+      ],
+    },
+    {
+      id: 'm01-2-duel-2',
+      kind: 'quick_match',
+      prompt: 'Listen. Tap the sentence you hear.',
+      audioText: 'The box is blue.',
+      scene: 'blue-box',
+      options: [
+        { id: 'a', text: 'The box is blue.' },
+        { id: 'b', text: 'This is a forest.' },
+        { id: 'c', text: 'I can help.' },
+      ],
+      answerId: 'a',
+    },
+  ],
+  exam: {
+    passCount: 2,
+    hearts: 3,
+    questions: [],
+  },
+}
+
+const module01_3: ModuleData = {
+  id: 'module01-3',
+  level: 'Pre-A1',
+  chapter: 3,
+  title: 'Hidden Signal',
+  mentor: 'robot-pip',
+  discovery: [
+    { id: 'm01-3-disc-1', word: 'Low Battery', audioText: 'The battery is low.', scene: 'robot-low' },
+    { id: 'm01-3-disc-2', word: 'Cannot Fly', audioText: 'A rock cannot fly.', scene: 'rock-wings' },
+    { id: 'm01-3-disc-3', word: 'Can Help', audioText: 'I can help.', scene: 'robot-help' },
+  ],
+  builder: [
+    {
+      id: 'm01-3-build-1',
+      kind: 'build',
+      prompt: 'Listen. Build the sentence.',
+      audioText: 'A rock cannot fly.',
+      scene: 'rock-wings',
+      blocks: [
+        { text: 'A rock', role: 'subject' },
+        { text: 'cannot', role: 'modal' },
+        { text: 'fly', role: 'action' },
+      ],
+    },
+    {
+      id: 'm01-3-build-2',
+      kind: 'build',
+      prompt: 'Listen. Build the sentence.',
+      audioText: 'The battery is low.',
+      scene: 'battery',
+      blocks: [
+        { text: 'The battery', role: 'subject' },
+        { text: 'is', role: 'action' },
+        { text: 'low', role: 'object' },
+      ],
+    },
+  ],
+  sprint: [
+    {
+      id: 'm01-3-sprint-1',
+      kind: 'quick_match',
+      prompt: 'Tap the sentence you hear.',
+      audioText: 'A rock cannot fly.',
+      scene: 'rock-wings',
+      options: [
+        { id: 'a', text: 'A rock cannot fly.' },
+        { id: 'b', text: 'This is a lamp.' },
+        { id: 'c', text: 'I am a star.' },
+      ],
+      answerId: 'a',
+    },
+    {
+      id: 'm01-3-sprint-2',
+      kind: 'quick_match',
+      prompt: 'Tap the sentence you hear.',
+      audioText: 'I can help.',
+      scene: 'robot-help',
+      options: [
+        { id: 'a', text: 'The box is blue.' },
+        { id: 'b', text: 'I can help.' },
+        { id: 'c', text: 'This is a rock.' },
+      ],
+      answerId: 'b',
+    },
+  ],
+  walkie: {
+    title: 'Operation: Energy Charge',
+    items: [
+      { id: 'battery', label: 'Battery', scene: 'battery' },
+      { id: 'lamp', label: 'Lamp', scene: 'lamp' },
+      { id: 'forest', label: 'Forest', scene: 'forest' },
+    ],
+    steps: [
+      {
+        id: 'm01-3-walkie-1',
+        audioText: 'Beep-boop! My energy is at twenty percent! I need power! Tap the battery!',
+        targetItemId: 'battery',
       },
       {
-        id: 'm01-exam-3',
-        kind: 'quick_match',
-        prompt: 'Listen. Tap the sentence you hear.',
-        audioText: 'I am a robot.',
-        scene: 'robot',
-        options: [
-          { id: 'a', text: 'I am a robot.' },
+        id: 'm01-3-walkie-2',
+        audioText: 'Power restored! Now scan the trees around us! Tap the forest!',
+        targetItemId: 'forest',
+      },
+    ],
+  },
+  duel: [
+    {
+      id: 'm01-3-duel-1',
+      kind: 'fix_bug',
+      prompt: "Fix Pip's bug!",
+      audioText: 'A rock cannot fly.',
+      blocks: [
+        { id: 'b1', text: 'A rock', role: 'subject' },
+        { id: 'b2', text: 'can', role: 'modal', broken: true },
+        { id: 'b3', text: 'fly', role: 'action' },
+      ],
+      brokenId: 'b2',
+      fixOptions: [
+        { id: 'f1', text: 'cannot', correct: true },
+        { id: 'f2', text: 'is' },
+        { id: 'f3', text: 'am' },
+      ],
+    },
+    {
+      id: 'm01-3-duel-2',
+      kind: 'fix_bug',
+      prompt: "Fix Pip's bug!",
+      audioText: 'The battery is low.',
+      blocks: [
+        { id: 'b1', text: 'The battery', role: 'subject' },
+        { id: 'b2', text: 'am', role: 'action', broken: true },
+        { id: 'b3', text: 'low', role: 'object' },
+      ],
+      brokenId: 'b2',
+      fixOptions: [
+        { id: 'f1', text: 'is', correct: true },
+        { id: 'f2', text: 'are' },
+        { id: 'f3', text: 'can' },
+      ],
+    },
+  ],
+  exam: {
+    passCount: 2,
+    hearts: 3,
+    questions: [],
+  },
+}
+
+const module01_4: ModuleData = {
+  id: 'module01-4',
+  level: 'Pre-A1',
+  chapter: 4,
+  title: 'Star Launch',
+  mentor: 'robot-pip',
+  discovery: [
+    { id: 'm01-4-disc-1', word: 'Star', audioText: 'This is a star.', scene: 'star' },
+    { id: 'm01-4-disc-2', word: 'Robot', audioText: 'I am a robot.', scene: 'robot' },
+    { id: 'm01-4-disc-3', word: 'Forest', audioText: 'This is a forest.', scene: 'forest' },
+  ],
+  builder: [
+    {
+      id: 'm01-4-build-1',
+      kind: 'build',
+      prompt: 'Listen. Build the sentence.',
+      audioText: 'This is a star.',
+      scene: 'star',
+      blocks: [
+        { text: 'This', role: 'subject' },
+        { text: 'is', role: 'action' },
+        { text: 'a star', role: 'object' },
+      ],
+    },
+    {
+      id: 'm01-4-build-2',
+      kind: 'build',
+      prompt: 'Listen. Build the sentence.',
+      audioText: 'I can help.',
+      scene: 'robot-help',
+      blocks: [
+        { text: 'I', role: 'subject' },
+        { text: 'can', role: 'modal' },
+        { text: 'help', role: 'action' },
+      ],
+    },
+  ],
+  sprint: [
+    {
+      id: 'm01-4-sprint-1',
+      kind: 'quick_match',
+      prompt: 'Tap the sentence you hear.',
+      audioText: 'I am a robot.',
+      scene: 'robot',
+      options: [
+        { id: 'a', text: 'I am a robot.' },
+        { id: 'b', text: 'This is a rock.' },
+        { id: 'c', text: 'The box is blue.' },
+      ],
+      answerId: 'a',
+    },
+    {
+      id: 'm01-4-sprint-2',
+      kind: 'quick_match',
+      prompt: 'Tap the sentence you hear.',
+      audioText: 'This is a star.',
+      scene: 'star',
+      options: [
+        { id: 'a', text: 'This is a lamp.' },
+        { id: 'b', text: 'This is a star.' },
+        { id: 'c', text: 'The battery is low.' },
+      ],
+      answerId: 'b',
+    },
+  ],
+  walkie: {
+    title: 'Operation: Final Launch',
+    items: [
+      { id: 'blue-box', label: 'Blue Box', scene: 'blue-box' },
+      { id: 'lamp', label: 'Lamp', scene: 'lamp' },
+      { id: 'star', label: 'Star', scene: 'star' },
+    ],
+    steps: [
+      {
+        id: 'm01-4-walkie-1',
+        audioText: 'Commander! Take the star map from the blue box! Tap the blue box!',
+        targetItemId: 'blue-box',
+      },
+      {
+        id: 'm01-4-walkie-2',
+        audioText: 'Ready for launch! Look at the bright star! Tap the star!',
+        targetItemId: 'star',
+      },
+    ],
+  },
+  duel: [
+    {
+      id: 'm01-4-duel-1',
+      kind: 'fix_bug',
+      prompt: "Fix Pip's bug!",
+      audioText: 'I am a robot.',
+      blocks: [
+        { id: 'b1', text: 'I', role: 'subject' },
+        { id: 'b2', text: 'are', role: 'action', broken: true },
+        { id: 'b3', text: 'a robot', role: 'object' },
+      ],
+      brokenId: 'b2',
+      fixOptions: [
+        { id: 'f1', text: 'am', correct: true },
+        { id: 'f2', text: 'is' },
+        { id: 'f3', text: 'be' },
+      ],
+    },
+    {
+      id: 'm01-4-duel-2',
+      kind: 'fix_bug',
+      prompt: "Fix Pip's bug!",
+      audioText: 'I can help.',
+      blocks: [
+        { id: 'b1', text: 'I', role: 'subject' },
+{ id: 'b2', text: 'can', role: 'modal' },
+{ id: 'b3', text: 'helps', role: 'action', broken: true },
+],
+brokenId: 'b3',
+fixOptions: [
+{ id: 'f1', text: 'help', correct: true },
+{ id: 'f2', text: 'helping' },
+{ id: 'f3', text: 'is' },
+],
+},
+],
+exam: {
+passCount: 4,
+hearts: 3,
+questions: [
+{
+id: 'm01-exam-1',
+kind: 'quick_match',
+prompt: 'Listen. Tap the sentence you hear.',
+audioText: 'This is a star.',
+scene: 'star',
+options: [
+{ id: 'a', text: 'The battery is low.' },
+{ id: 'b', text: 'This is a rock.' },
+{ id: 'c', text: 'This is a star.' },
+],
+answerId: 'c',
+},
+{
+id: 'm01-exam-2',
+kind: 'fix_bug',
+prompt: "Fix Pip's bug!",
+audioText: 'The battery is low.',
+blocks: [
+{ id: 'b1', text: 'The battery', role: 'subject' },
+{ id: 'b2', text: 'are', role: 'action', broken: true },
+{ id: 'b3', text: 'low', role: 'object' },
+],
+brokenId: 'b2',
+fixOptions: [
+{ id: 'f1', text: 'is', correct: true },
+{ id: 'f2', text: 'am' },
+{ id: 'f3', text: 'be' },
+],
+},
+{
+id: 'm01-exam-3',
+kind: 'quick_match',
+prompt: 'Listen. Tap the sentence you hear.',
+audioText: 'I am a robot.',
+scene: 'robot',
+options: [
+{ id: 'a', text: 'I am a robot.' },
 { id: 'b', text: 'I am a forest.' },
 { id: 'c', text: 'I can help.' },
 ],
@@ -823,7 +1201,7 @@ const module02: ModuleData = {
   },
 }
 
-export const MODULES: ModuleData[] = [module01, module02]
+export const MODULES: ModuleData[] = [module01, module01_2, module01_3, module01_4, module02]
 
 export const GRAMMAR_FORMULAS: Record<CEFR, GrammarFormula[]> = {
   'Pre-A1': [
