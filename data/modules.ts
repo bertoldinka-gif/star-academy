@@ -556,6 +556,7 @@ const module01: ModuleData = {
     hearts: 3,
     questions: [],
   },
+  }
   const module01_2: ModuleData = {
   id: 'module01-2',
   level: 'Pre-A1',
